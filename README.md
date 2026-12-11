@@ -1,5 +1,5 @@
 # Dossier d'Examen Pratique — Opération HoloNet (Thème Star Wars)
-
+* **Auteurs :** Ethan Scherlippens, Léo Lelievre
 * **Environnement :** Kali Linux  
 * * **Notions couvertes :** TP1 (OSINT / Métadonnées), TP2 (Reconnaissance active), TP5 (Sécurité Web / OWASP Top 10), TP6 (Pivot réseau & Escalade de privilèges SUID)
 
