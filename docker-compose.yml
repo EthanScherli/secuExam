@@ -1,0 +1,45 @@
+services:
+  rebel-terminal:
+    build: ./rebel-terminal
+    container_name: sw-rebel-terminal
+    networks:
+      holonet_dmz:
+        ipv4_address: 172.23.0.2
+
+  imperial-web:
+    build: ./imperial-web
+    container_name: sw-imperial-web
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      holonet_dmz:
+        ipv4_address: 172.23.0.20
+
+  communications:
+    build: ./communications
+    container_name: sw-communications
+    networks:
+      holonet_dmz:
+        ipv4_address: 172.23.0.10
+      deathstar_internal:
+        ipv4_address: 172.24.0.10
+
+  deathstar-core:
+    build: ./deathStarCore
+    container_name: sw-deathstar-core
+    networks:
+      deathstar_internal:
+        ipv4_address: 172.24.0.3
+
+networks:
+  holonet_dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.23.0.0/24
+  deathstar_internal:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.24.0.0/24
